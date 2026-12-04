@@ -1,0 +1,15 @@
+# Porting checklist
+
+- [x] Identify SDK AMP architecture and reference memory profile.
+- [x] Select Waybeam instead of Majestic.
+- [ ] Verify SDK revision, licensing and authorized CI access.
+- [ ] Audit HiMix100 toolchain and Linux MAPI ELF ABI.
+- [ ] Reproduce vendor Linux kernel build and module ABI.
+- [ ] Verify board DDR, flash layout, sensor and boot parameters against dump.
+- [ ] Add experimental Buildroot defconfig and kernel integration.
+- [ ] Build LiteOS media image and Linux IPCM/MAPI dependencies.
+- [ ] Integrate Waybeam backend, first stream, WFB-NG and MSPOSD.
+- [ ] Validate dual VENC, clean DVR, adaptive bitrate and latency.
+- [ ] Validate complete images on hardware before release.
+
+Record commits, CI results and limitations after each stage. Green CI is not hardware validation.
