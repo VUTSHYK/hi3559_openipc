@@ -1,0 +1,8 @@
+config BR2_PACKAGE_HISILICON_IPCM_HI3559V200
+	bool "Hi3559V200 IPCM"
+	depends on BR2_arm
+	depends on BR2_LINUX_KERNEL
+	depends on BR2_OPENIPC_SOC_MODEL = "hi3559v200"
+	help
+	  Build Linux-side IPCM from the locally supplied vendor SDK.
+	  Requires HI3559_SDK_ROOT. Experimental AMP support.
