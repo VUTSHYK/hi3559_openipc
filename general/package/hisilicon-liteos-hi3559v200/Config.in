@@ -1,0 +1,8 @@
+config BR2_PACKAGE_HISILICON_LITEOS_HI3559V200
+	bool "Hi3559V200 LiteOS media image"
+	depends on BR2_arm
+	depends on BR2_OPENIPC_SOC_MODEL = "hi3559v200"
+	help
+	  Build the separate AMP media image from an authorized local SDK.
+	  Requires HI3559_SDK_ROOT and HI3559_HIMIX_BIN at build time.
+	  No vendor source or binary is downloaded by this package.
