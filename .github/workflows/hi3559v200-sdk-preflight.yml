@@ -1,0 +1,54 @@
+name: Hi3559V200 SDK and ABI preflight
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: VUTSHYK/hi_sdk
+          ref: 00412aefe78bc73ba391b047f4c2eedaf92b14a8
+          token: ${{ secrets.HI_SDK_READ_TOKEN }}
+          path: vendor-sdk
+          persist-credentials: false
+      - name: Check SDK inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk=vendor-sdk/Hi3559V200_MobileCam_SDK_V1.0.1.3
+          test -s "$sdk/osdrv/opensource/kernel/linux-4.9.37.patch"
+          test -s "$sdk/osdrv/platform/liteos.tgz"
+          test -d "$sdk/amp/a7_linux/mpp/lib"
+          test -d "$sdk/amp/a7_liteos/mpp/lib"
+          git -C vendor-sdk rev-parse HEAD
+      - name: Obtain authorized toolchain and inspect ABI
+        env:
+          TOOLCHAIN_ID: ${{ secrets.HIMIX100_DRIVE_ID }}
+          TOOLCHAIN_SHA256: ${{ secrets.HIMIX100_SHA256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$TOOLCHAIN_ID"
+          [[ "$TOOLCHAIN_SHA256" =~ ^[a-fA-F0-9]{64}$ ]]
+          python3 -m pip install gdown==5.2.0
+          cd "$RUNNER_TEMP"
+          gdown "$TOOLCHAIN_ID" -O toolchain.tgz
+          printf '%s  toolchain.tgz\n' "$TOOLCHAIN_SHA256" | sha256sum -c -
+          mkdir himix
+          tar -xzf toolchain.tgz -C himix
+          cd himix/arm-himix100-linux
+          tar -xjf arm-himix100-linux.tar.bz2
+          tar -xzf runtime_uclibc.tgz
+          test -d runtime_uclibc/a7_softfp_neon-vfpv4
+          cc="$PWD/arm-himix100-linux/bin/arm-himix100-linux-gcc"
+          "$cc" --version
+          "$cc" -dumpmachine
+          printf 'int main(void){return 0;}\n' > "$RUNNER_TEMP/probe.c"
+          "$cc" -mcpu=cortex-a7 -mfloat-abi=softfp -mfpu=neon-vfpv4 "$RUNNER_TEMP/probe.c" -o "$RUNNER_TEMP/probe"
+          readelf -h -l -A -d "$RUNNER_TEMP/probe"
+          readelf -l "$RUNNER_TEMP/probe" | grep 'ld-uClibc'
+          if readelf -A "$RUNNER_TEMP/probe" | grep -q 'Tag_ABI_VFP_args: VFP registers'; then exit 1; fi
