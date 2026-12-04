@@ -18,3 +18,9 @@
 - [ ] Validate complete images on hardware before release.
 
 Record commits, CI results and limitations after each stage. Green CI is not hardware validation.
+
+## Integrated AMP milestone
+- [x] Build modified vendor LiteOS media image via Buildroot generic package alongside Linux 4.9.37 and OpenIPC rootfs (CI 47392062338, artifact 15871638391).
+- [ ] Audit inherited media changes; retain fixes and make experimental camera OSD optional.
+- [ ] Build IPCM Linux modules against integrated kernel; audit MAPI client musl ABI.
+- [ ] Validate AMP memory map, DTB, boot and hardware runtime.
