@@ -199,3 +199,4 @@ source "$BR2_EXTERNAL_GENERAL_PATH/package/legacy/wifibroadcast/Config.in"
 
 source "$BR2_EXTERNAL_GENERAL_PATH/package/hisilicon-liteos-hi3559v200/Config.in"
 source "$BR2_EXTERNAL_GENERAL_PATH/package/hisilicon-ipcm-hi3559v200/Config.in"
+source "$BR2_EXTERNAL_GENERAL_PATH/package/hisilicon-osal-hi3559v200/Config.in"
