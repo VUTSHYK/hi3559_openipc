@@ -1,0 +1,8 @@
+config BR2_PACKAGE_HISILICON_OSAL_HI3559V200
+	bool "Hi3559V200 OSAL and MMZ"
+	depends on BR2_arm
+	depends on BR2_LINUX_KERNEL
+	depends on BR2_OPENIPC_SOC_MODEL = "hi3559v200"
+	help
+	  Build the vendor OSAL/MMZ module against the selected Linux kernel.
+	  Requires an authorized local HI3559_SDK_ROOT.
