@@ -24,3 +24,11 @@ Record commits, CI results and limitations after each stage. Green CI is not har
 - [ ] Audit inherited media changes; retain fixes and make experimental camera OSD optional.
 - [ ] Build IPCM Linux modules against integrated kernel; audit MAPI client musl ABI.
 - [ ] Validate AMP memory map, DTB, boot and hardware runtime.
+
+## IPCM Buildroot milestone
+
+- [x] Source-built IPCM package and module installation into SquashFS (private CI run 47494131024).
+- [x] IPCM provider export check and Linux 4.9.37 vermagic check.
+- [ ] Resolve virt-tty module dependency metadata and verify depmod/load order.
+- [ ] Integrate IPCMSG and DATAFIFO source builds with musl.
+- [ ] Validate AMP communication on hardware; no boot validation yet.
