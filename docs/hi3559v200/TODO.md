@@ -32,3 +32,8 @@ Record commits, CI results and limitations after each stage. Green CI is not har
 - [ ] Resolve virt-tty module dependency metadata and verify depmod/load order.
 - [ ] Integrate IPCMSG and DATAFIFO source builds with musl.
 - [ ] Validate AMP communication on hardware; no boot validation yet.
+
+## MAPI package milestone
+- [x] Linux MAPI source compile and whole-archive link probe (vendor CI 47554420844).
+- [ ] Validate new staging-only Buildroot MAPI package in private integrated CI.
+- [ ] Replace vendor transport archives with source builds and verify runtime ABI.
