@@ -3,8 +3,17 @@ set -euo pipefail
 src=$(realpath "$1")
 kernel=$(realpath "$2")
 cross="$3"
-tar -xzf "$src/ipcm.tgz" -C "$src"
-cd "$src/ipcm"
+sdk=$(realpath "$4")
+mkdir -p "$src/osdrv/components/ipcm" "$src/osdrv/opensource/kernel"
+cp "$src/ipcm.tgz" "$src/osdrv/components/ipcm/"
+cp "$sdk/osdrv/osdrv_mem_cfg.sh" "$src/osdrv/"
+ln -sfn "$kernel" "$src/osdrv/opensource/kernel/linux-4.9.y"
+cd "$src/osdrv"
+tar -xzf components/ipcm/ipcm.tgz -C components/ipcm
+bash ./osdrv_mem_cfg.sh ipcm hi3559v200
+cd components/ipcm/ipcm
+# Trace vendor preparation to expose any remaining path dependency.
+bash -x ./makeprepare.sh hi3559v200_a7_linux_config hi3559v200
 make PLATFORM=hi3559v200 CFG=hi3559v200_a7_linux_config KERNEL_ROOT="$kernel" KERNEL_DIR="$kernel" ARCH=arm CROSS_COMPILE="$cross" all
 out=out/node_0
 test -s "$out/hi_ipcm.ko"
