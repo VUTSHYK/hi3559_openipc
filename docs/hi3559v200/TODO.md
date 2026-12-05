@@ -35,5 +35,7 @@ Record commits, CI results and limitations after each stage. Green CI is not har
 
 ## MAPI package milestone
 - [x] Linux MAPI source compile and whole-archive link probe (vendor CI 47554420844).
-- [ ] Validate new staging-only Buildroot MAPI package in private integrated CI.
+- [x] Validate new staging-only Buildroot MAPI package in private integrated CI (47563343430).
 - [ ] Replace vendor transport archives with source builds and verify runtime ABI.
+
+- [ ] Validate staging-only vendor transport dependency; SDK hisyslink directories contain headers, archives and samples, not library implementation sources.

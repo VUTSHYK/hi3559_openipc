@@ -4,6 +4,7 @@ config BR2_PACKAGE_HISILICON_MAPI_HI3559V200
 	depends on BR2_TOOLCHAIN_HAS_THREADS
 	depends on BR2_PACKAGE_HISILICON_LITEOS_HI3559V200
 	depends on BR2_OPENIPC_SOC_MODEL = "hi3559v200"
+	select BR2_PACKAGE_HISILICON_TRANSPORT_HI3559V200
 	help
 	  Build Linux MAPI client archives from the authorized local SDK.
 	  Install development files into staging only.

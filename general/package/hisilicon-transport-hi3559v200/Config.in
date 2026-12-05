@@ -1,0 +1,7 @@
+config BR2_PACKAGE_HISILICON_TRANSPORT_HI3559V200
+	bool "Hi3559V200 vendor transport development files"
+	depends on BR2_arm
+	depends on BR2_OPENIPC_SOC_MODEL = "hi3559v200"
+	help
+	  Stage authorized SDK IPCMSG, DATAFIFO and MPP dependencies.
+	  Vendor archives are not rebuilt or redistributed.

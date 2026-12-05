@@ -4,6 +4,7 @@ sdk=$1
 vendor=$2
 prefix=$3
 out=$4
+libs=$5
 ndk="$sdk/middleware/ndk"
 mpp="$vendor/amp/a7_linux/mpp"
 transport="$vendor/amp/a7_linux/hisyslink"
@@ -24,5 +25,5 @@ make -C "$ndk/code/mediaclient" -j1 HIARCH=hi3559v200 MAPI_CPU_TYPE=dual OSTYPE=
 mapfile -t archives < <(find "$out/lib" -name '*.a' -type f | sort)
 test "${#archives[@]}" -gt 0
 printf 'int main(void) { return 0; }\n' > "$out/probe.c"
-"$prefix"gcc "$out/probe.c" -Wl,--start-group -Wl,--whole-archive "${archives[@]}" -Wl,--no-whole-archive "$transport/ipcmsg/out/a7_linux/libipcmsg_a7_linux.a" "$transport/datafifo/out/a7_linux/libdatafifo_a7_linux.a" "$mpp/lib/libmpi.a" "$mpp/lib/libsecurec.a" -Wl,--end-group -pthread -lrt -ldl -lm -o "$out/probe"
+"$prefix"gcc "$out/probe.c" -Wl,--start-group -Wl,--whole-archive "${archives[@]}" -Wl,--no-whole-archive "$libs/libipcmsg_a7_linux.a" "$libs/libdatafifo_a7_linux.a" "$libs/libmpi.a" "$libs/libsecurec.a" -Wl,--end-group -pthread -lrt -ldl -lm -o "$out/probe"
 "$prefix"readelf -h -A -l -d "$out/probe" > "$out/elf.txt"
