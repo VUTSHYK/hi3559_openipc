@@ -27,3 +27,20 @@ test "${#archives[@]}" -gt 0
 printf 'int main(void) { return 0; }\n' > "$out/probe.c"
 "$prefix"gcc "$out/probe.c" -Wl,--start-group -Wl,--whole-archive "${archives[@]}" -Wl,--no-whole-archive "$libs/libipcmsg_a7_linux.a" "$libs/libdatafifo_a7_linux.a" "$libs/libmpi.a" "$libs/libsecurec.a" -Wl,--end-group -pthread -lrt -ldl -lm -o "$out/probe"
 "$prefix"readelf -h -A -l -d "$out/probe" > "$out/elf.txt"
+
+# Audit every staged transport archive and the final Linux executable.
+for lib in libipcmsg_a7_linux.a libdatafifo_a7_linux.a libmpi.a libsecurec.a; do
+    "$prefix"readelf -h -A "$libs/$lib" > "$out/$lib.elf.txt"
+    awk '/Machine:/ { seen++; if ($NF != "ARM") bad=1 } END { exit (!seen || bad) }' "$out/$lib.elf.txt"
+    if grep -q 'Tag_ABI_VFP_args: VFP registers' "$out/$lib.elf.txt"; then
+        echo "Unexpected hard-float calling convention: $lib" >&2
+        exit 1
+    fi
+done
+grep -Eq 'Machine:[[:space:]]+ARM' "$out/elf.txt"
+grep -Eq 'Requesting program interpreter: /lib/ld-musl-arm[^]]*' "$out/elf.txt"
+if grep -q 'Tag_ABI_VFP_args: VFP registers' "$out/elf.txt"; then
+    echo "Unexpected hard-float MAPI executable" >&2
+    exit 1
+fi
+cat "$out/elf.txt"
