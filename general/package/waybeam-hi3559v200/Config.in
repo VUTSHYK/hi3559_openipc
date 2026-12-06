@@ -1,0 +1,6 @@
+config BR2_PACKAGE_WAYBEAM_HI3559V200
+	bool "Waybeam HI3559V200 (experimental)"
+	select BR2_PACKAGE_HISILICON_MAPI_HI3559V200
+	help
+	  Build the existing vendor-tree AMP backend. Requires an authorized
+	  local Waybeam source snapshot. No automatic service startup.
