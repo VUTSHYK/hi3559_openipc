@@ -44,3 +44,27 @@ if grep -q 'Tag_ABI_VFP_args: VFP registers' "$out/elf.txt"; then
     exit 1
 fi
 cat "$out/elf.txt"
+
+# Explicit runtime smoke test, never executed on the build host.
+cat > "$out/mapi-smoke.c" <<'EOF'
+#include <stdio.h>
+#include <unistd.h>
+extern int HI_MAPI_Sys_Init(void);
+extern int HI_MAPI_Sys_Deinit(void);
+int main(void)
+{
+    int rc;
+    setvbuf(stdout, NULL, _IONBF, 0);
+    alarm(15);
+    puts("MAPI Sys_Init");
+    rc = HI_MAPI_Sys_Init();
+    printf("Sys_Init: 0x%08x\n", (unsigned)rc);
+    if (rc != 0) return 1;
+    rc = HI_MAPI_Sys_Deinit();
+    printf("Sys_Deinit: 0x%08x\n", (unsigned)rc);
+    alarm(0);
+    return rc != 0;
+}
+EOF
+"$prefix"gcc "$out/mapi-smoke.c" -Wl,--start-group "${archives[@]}" "$libs/libipcmsg_a7_linux.a" "$libs/libdatafifo_a7_linux.a" "$libs/libmpi.a" "$libs/libsecurec.a" -Wl,--end-group -pthread -lrt -ldl -lm -o "$out/mapi-smoke"
+"$prefix"readelf -h -A -l -d "$out/mapi-smoke" > "$out/mapi-smoke.elf.txt"
